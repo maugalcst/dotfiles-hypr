@@ -63,3 +63,4 @@ with open(os.path.expanduser("~/.config/hypr/hyprlock/colors.conf"), "w") as f:
     f.write(conf)
 print("[✓] hyprlock colors regenerados")
 PYEOF
+python3 ~/.config/hypr/scripts/gen-folders.py

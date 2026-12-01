@@ -42,3 +42,12 @@ hl.window_rule({
     match = { class = ".*" },
     suppress_event = "maximize",
 })
+
+-- Nemo: flotante, centrado, tamaño de explorador clásico
+hl.window_rule({
+    name = "nemo",
+    match = { class = "^([Nn]emo)$" },
+    float = true,
+    center = true,
+    size = "70% 75%",
+})

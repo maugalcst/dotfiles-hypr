@@ -21,11 +21,18 @@ local c = wal_colors()
 local fg = c.foreground or "rgb(c5c8c6)"
 local bg = c.background or "rgb(1d1f21)"
 
+-- Mismo color, otra opacidad: rgba(r,g,b,1.0) -> rgba(r,g,b,a)
+local function with_alpha(col, a)
+    local r, g, b = col:match("rgba?%((%d+),%s*(%d+),%s*(%d+)")
+    if not r then return col end
+    return string.format("rgba(%s,%s,%s,%s)", r, g, b, a)
+end
+
 hl.config({
     general = {
         border_size = 1,
         col = {
-            active_border = fg,
+            active_border = with_alpha(fg, 0.18),
             inactive_border = bg,
         },
         gaps_in = 5,

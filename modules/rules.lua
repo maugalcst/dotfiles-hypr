@@ -34,3 +34,11 @@ hl.window_rule({ name = "opacity-zen",  match = { class = "zen" },  opacity = "1
 
 -- Permiso para el fade de hyprlock (requiere reiniciar Hyprland, no basta con reload)
 hl.permission("/usr/bin/hyprlock", "screencopy", "allow")
+
+-- Ignorar cuando una app pide maximizarse
+-- (viene en el config de ejemplo de Hyprland)
+hl.window_rule({
+    name = "suppress-maximize-events",
+    match = { class = ".*" },
+    suppress_event = "maximize",
+})

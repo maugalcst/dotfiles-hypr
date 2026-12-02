@@ -46,6 +46,37 @@ css = "/* generado por gen-gtk.py desde pywal — no editar a mano */\n"
 css += "\n".join(f"@define-color {k} {v};" for k, v in colors.items())
 css += "\n"
 
+
+# líneas de separación oscuras (sidebar, toolbar, columnas)
+SEP = tone(base, sat=0.25, val=0.07)
+css += "@define-color borders " + SEP + ";\n"
+css += """
+separator, paned > separator {
+    background-color: SEP;
+    background-image: none;
+    min-width: 1px;
+    min-height: 1px;
+}
+.nemo-window .sidebar, .nemo-window placessidebar {
+    border-right: 1px solid SEP;
+}
+.nemo-window toolbar, .nemo-window .primary-toolbar {
+    border-bottom: 1px solid SEP;
+    box-shadow: none;
+}
+.nemo-window treeview.view header button {
+    border-color: SEP;
+    box-shadow: none;
+}
+.nemo-window .sidebar treeview.view {
+    padding-top: 5px;
+    padding-bottom: 5px;
+}
+.nemo-window .sidebar treeview.view {
+    -gtk-icon-palette: success ICON;
+}
+""".replace("SEP", SEP).replace("ICON", tone(c["color6"], sat=0.55, val=0.80))
+
 out = os.path.expanduser("~/.config/gtk-3.0/gtk.css")
 with open(out, "w") as f:
     f.write(css)

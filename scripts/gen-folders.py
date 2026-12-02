@@ -58,5 +58,41 @@ for root, _, files in os.walk(DST):
             with open(path, "w") as f:
                 f.write(new)
 
+# iconos del sidebar: symbolic de Adwaita (trazo fino, más sobrio)
+ADW = "/usr/share/icons/Adwaita/symbolic"
+THEME = os.path.dirname(DST)
+targets = {
+    "places":  os.path.join(THEME, "places", "symbolic"),
+    "devices": os.path.join(THEME, "devices", "symbolic"),
+}
+for sub, dest in targets.items():
+    src = os.path.join(ADW, sub)
+    if not os.path.isdir(src):
+        continue
+    os.makedirs(dest, exist_ok=True)
+    for name in os.listdir(src):
+        if name.endswith("-symbolic.svg"):
+            out = os.path.join(dest, name)
+            if os.path.islink(out):
+                os.remove(out)
+            shutil.copy(os.path.join(src, name), out)
+
+recent = "document-open-recent-symbolic.svg"
+for root, _, files in os.walk(ADW):
+    if recent in files:
+        shutil.copy(os.path.join(root, recent), os.path.join(targets["places"], recent))
+        break
+
+# marcar los symbolic con clase "success" para poder colorearlos desde CSS
+for dest in targets.values():
+    for name in os.listdir(dest):
+        path = os.path.join(dest, name)
+        if not name.endswith(".svg") or os.path.islink(path):
+            continue
+        svg = open(path).read()
+        svg = re.sub(r'<(path|rect|circle|ellipse|polygon)(?![^>]*class=)',
+                     r'<\1 class="success"', svg)
+        open(path, "w").write(svg)
+
 subprocess.run(["gtk-update-icon-cache", "-f", os.path.dirname(DST)], capture_output=True)
 print(f"[✓] carpetas {STYLE}: {COLOR}")

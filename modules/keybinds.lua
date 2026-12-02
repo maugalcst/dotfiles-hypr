@@ -21,6 +21,7 @@ bind(M .. "V",            exec("~/.config/hypr/scripts/float-center.sh"))
 bind(M .. "SHIFT + V",    exec("~/.config/hypr/scripts/clipboard.sh"))
 bind(M .. "SHIFT + C",    exec("hyprpicker -a && notify-send -u low \"color\" \"$(wl-paste)\""))
 bind(M .. "P",            hl.dsp.window.pseudo())
+bind(M .. "SHIFT + P",    exec("~/.config/hypr/scripts/monitor-menu.sh"))
 
 -- Navegación (focus) y mover ventanas, generados con un loop
 local dirs = { "left", "right", "up", "down" }

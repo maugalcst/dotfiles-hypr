@@ -18,6 +18,7 @@ bind(M .. "R",            exec("rofi -show drun"))
 bind(M .. "Z",            exec("zen"))
 bind(M .. "F",            hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }))
 bind(M .. "V",            exec("~/.config/hypr/scripts/float-center.sh"))
+bind(M .. "SHIFT + V",    exec("~/.config/hypr/scripts/clipboard.sh"))
 bind(M .. "P",            hl.dsp.window.pseudo())
 
 -- Navegación (focus) y mover ventanas, generados con un loop

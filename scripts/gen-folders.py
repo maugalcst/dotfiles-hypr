@@ -76,11 +76,19 @@ for sub, dest in targets.items():
             if os.path.islink(out):
                 os.remove(out)
             shutil.copy(os.path.join(src, name), out)
+            xsi = os.path.join(dest, "xsi-" + name)
+            if os.path.islink(xsi):
+                os.remove(xsi)
+            shutil.copy(os.path.join(src, name), xsi)
 
 recent = "document-open-recent-symbolic.svg"
 for root, _, files in os.walk(ADW):
     if recent in files:
-        shutil.copy(os.path.join(root, recent), os.path.join(targets["places"], recent))
+        for alias in (recent, "xsi-" + recent, "folder-recent-symbolic.svg", "xsi-folder-recent-symbolic.svg"):
+            out = os.path.join(targets["places"], alias)
+            if os.path.islink(out):
+                os.remove(out)
+            shutil.copy(os.path.join(root, recent), out)
         break
 
 # marcar los symbolic con clase "success" para poder colorearlos desde CSS

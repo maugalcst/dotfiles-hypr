@@ -1,0 +1,159 @@
+@import url("/home/mau/.cache/wal/colors-waybar.css");
+* {
+    font-family: "JetBrainsMono Nerd Font";
+    font-size: 13px;
+    border: none;
+    border-radius: 0;
+    min-height: 0;
+}
+
+window#waybar {
+    background: rgba(1, 1, 1, 0.90);
+}
+
+.modules-left,
+.modules-center,
+.modules-right {
+    background: rgba(14, 14, 14, 0.85);
+    border: 1px solid rgba(168, 158, 148, 0.08);
+    margin: 8px 6px 8px 6px;
+    padding: 0px 5px;
+    border-radius: 4px;
+}
+
+@keyframes pulse {
+    0%   { opacity: 1; }
+    50%  { opacity: 0.3; }
+    100% { opacity: 1; }
+}
+
+/* Workspaces */
+#workspaces { padding: 0; }
+
+#workspaces button {
+    padding: 2px 10px;
+    color: rgba(168, 158, 148, 0.25);
+    background: transparent;
+    border-radius: 4px;
+    transition: all 0.2s ease;
+}
+#workspaces button.active {
+    color: rgba(210, 200, 190, 0.95);
+    border: 1px solid rgba(220, 210, 200, 0.15);
+    background: rgba(168, 158, 148, 0.06);
+}
+#workspaces button:hover {
+    color: rgba(255, 255, 255, 0.7);
+    background: rgba(168, 158, 148, 0.06);
+}
+
+/* Clock */
+#clock {
+    color: rgba(168, 158, 148, 0.55);
+    margin-left: 12px;
+    padding-left: 12px;
+    border-left: 1px solid rgba(168, 158, 148, 0.08);
+}
+
+/* Centro: ventana activa + música */
+#window {
+    color: rgba(200, 192, 182, 0.85);
+    padding: 0 12px;
+    letter-spacing: 1px;
+}
+#mpris {
+    color: rgba(168, 158, 148, 0.55);
+    padding: 0 12px;
+    margin-left: 4px;
+    border-left: 1px solid rgba(168, 158, 148, 0.08);
+}
+#mpris.playing { color: rgba(168, 200, 168, 0.85); }
+
+/* Cajón de sistema */
+#custom-sys {
+    color: rgba(168, 158, 148, 0.55);
+    padding: 0 8px;
+}
+#custom-sys:hover { color: rgba(210, 200, 190, 0.95); }
+
+/* CPU */
+#cpu {
+    color: rgba(168, 200, 168, 0.85);
+    padding: 0 8px;
+}
+#cpu.critical {
+    color: rgba(196, 120, 90, 0.95);
+    animation: pulse 1s infinite;
+}
+
+/* Memory */
+#memory {
+    color: rgba(168, 158, 148, 0.75);
+    padding: 0 8px;
+}
+#memory.critical {
+    color: rgba(196, 120, 90, 0.95);
+    animation: pulse 1s infinite;
+}
+
+/* Temperature */
+#temperature {
+    color: rgba(168, 158, 148, 0.75);
+    padding: 0 8px;
+}
+#temperature.critical {
+    color: rgba(196, 120, 90, 0.95);
+    animation: pulse 1s infinite;
+}
+
+/* Battery */
+#battery {
+    color: rgba(168, 200, 168, 0.85);
+    padding: 0 8px;
+}
+#battery.warning { color: rgba(196, 168, 90, 0.95); }
+#battery.critical {
+    color: rgba(196, 90, 90, 0.95);
+    animation: pulse 1s infinite;
+}
+#battery.charging { color: rgba(168, 200, 168, 0.85); }
+
+/* Network */
+#network {
+    color: rgba(122, 154, 176, 0.85);
+    padding: 0 8px;
+}
+#network.disconnected { color: rgba(196, 90, 90, 0.85); }
+
+/* Audio */
+#pulseaudio {
+    color: rgba(168, 158, 148, 0.75);
+    padding: 0 8px;
+}
+#pulseaudio.muted { color: rgba(168, 158, 148, 0.35); }
+
+/* Backlight */
+#backlight {
+    color: rgba(168, 158, 148, 0.75);
+    padding: 0 8px;
+}
+
+/* No molestar */
+#custom-dnd {
+    color: rgba(168, 158, 148, 0.55);
+    padding: 0 8px;
+}
+#custom-dnd.paused { color: rgba(196, 168, 90, 0.95); }
+
+/* Tray */
+#tray { padding: 0 6px; }
+#tray > .passive { -gtk-icon-effect: dim; }
+
+/* Poder */
+#custom-power {
+    color: rgba(168, 158, 148, 0.55);
+    padding: 0 10px 0 8px;
+    margin-left: 4px;
+    border-left: 1px solid rgba(168, 158, 148, 0.08);
+}
+#custom-power:hover { color: rgba(196, 132, 106, 0.95); }

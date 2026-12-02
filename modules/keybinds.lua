@@ -19,6 +19,7 @@ bind(M .. "Z",            exec("zen"))
 bind(M .. "F",            hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }))
 bind(M .. "V",            exec("~/.config/hypr/scripts/float-center.sh"))
 bind(M .. "SHIFT + V",    exec("~/.config/hypr/scripts/clipboard.sh"))
+bind(M .. "SHIFT + C",    exec("hyprpicker -a && notify-send -u low \"color\" \"$(wl-paste)\""))
 bind(M .. "P",            hl.dsp.window.pseudo())
 
 -- Navegación (focus) y mover ventanas, generados con un loop

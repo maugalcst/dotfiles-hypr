@@ -11,6 +11,7 @@ local apps = {
     "swayosd-server",
     "/usr/bin/gnome-keyring-daemon --start --components=secrets",
     "hypridle",
+    "hyprsunset",
     "~/.config/hypr/scripts/battery-notify.sh",
 }
 

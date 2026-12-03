@@ -1,0 +1,101 @@
+/* ─────────────────────────────────────────────
+   theme.rasi — menús nous · colores de pywal
+   (el launcher usa launcher.rasi)
+   ───────────────────────────────────────────── */
+@import "/home/mau/.cache/wal/rofi-colors.rasi"
+
+* {
+    font:             "Geist 11";
+    background-color: transparent;
+    text-color:       @fg;
+}
+
+window {
+    location:         center;
+    width:            560px;
+    border:           1px;
+    border-color:     @border-col;
+    border-radius:    0px;
+    background-color: @bg-glass;
+}
+
+mainbox {
+    padding:  22px 24px 18px 24px;
+    spacing:  14px;
+    children: [ "header", "inputbar", "message", "listview" ];
+}
+
+/* ── encabezado: nombre del menú (-p) ─────── */
+header {
+    expand:      false;
+    orientation: horizontal;
+    children:    [ "prompt", "textbox-omega" ];
+}
+prompt {
+    font:       "JetBrainsMono Nerd Font 9";
+    text-color: @fg-dim;
+}
+textbox-omega {
+    expand:     false;
+    str:        "Ω";
+    font:       "JetBrainsMono Nerd Font 9";
+    text-color: @fg-dim;
+}
+
+/* ── búsqueda ────────────────────────────── */
+inputbar {
+    spacing:      10px;
+    padding:      0px 0px 10px 0px;
+    border:       0px 0px 1px 0px;
+    border-color: @border-col;
+    children:     [ "textbox-prompt", "entry" ];
+}
+textbox-prompt {
+    expand:     false;
+    str:        "›";
+    font:       "JetBrainsMono Nerd Font 11";
+    text-color: @accent;
+}
+entry {
+    font:         "JetBrainsMono Nerd Font 11";
+    placeholder:  "";
+    cursor-color: @fg;
+    cursor-width: 7px;
+}
+
+/* ── lista ───────────────────────────────── */
+listview {
+    lines:        8;
+    columns:      1;
+    fixed-height: true;
+    scrollbar:    false;
+    cycle:        true;
+    spacing:      2px;
+}
+element {
+    padding:    6px 10px;
+    spacing:    12px;
+    text-color: @fg-mid;
+    children:   [ "element-icon", "element-text" ];
+}
+element selected.normal,
+element selected.active {
+    text-color: @fg;
+}
+element normal.active   { text-color: @accent; }
+element normal.urgent,
+element selected.urgent { text-color: @urgent; }
+element-icon {
+    size:             18px;
+    background-color: transparent;
+}
+element-text {
+    background-color: inherit;
+    text-color:       inherit;
+    vertical-align:   0.5;
+}
+
+message { padding: 0px; }
+textbox { text-color: @fg-dim; }
+
+prompt { expand: true; }

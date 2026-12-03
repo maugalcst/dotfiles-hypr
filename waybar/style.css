@@ -157,3 +157,12 @@ window#waybar {
     border-left: 1px solid rgba(168, 158, 148, 0.08);
 }
 #custom-power:hover { color: rgba(196, 132, 106, 0.95); }
+
+/* sin ventanas: la píldora del centro se vuelve invisible */
+window#waybar.empty .modules-center {
+    background: transparent;
+    border-color: transparent;
+}
+window#waybar.empty #mpris {
+    border-left: none;
+}

@@ -1,0 +1,95 @@
+* {
+    bg:          rgba(14, 14, 14, 0.92);
+    bg-alt:      rgba(30, 28, 26, 0.95);
+    fg:          rgba(200, 190, 180, 0.90);
+    fg-dim:      rgba(140, 132, 124, 0.60);
+    accent:      rgba(196, 168, 130, 0.90);
+    accent-dim:  rgba(122, 154, 176, 0.70);
+    urgent:      rgba(196, 132, 106, 0.90);
+    border-col:  rgba(200, 190, 180, 0.15);
+    background-color: transparent;
+    text-color: @fg;
+    font: "JetBrainsMono Nerd Font 12";
+}
+
+window {
+    background-color: @bg;
+    border: 1px;
+    border-color: @border-col;
+    border-radius: 6px;
+    width: 480px;
+    padding: 16px;
+}
+
+mainbox {
+    background-color: transparent;
+    spacing: 8px;
+    children: [inputbar, listview, message];
+}
+
+inputbar {
+    background-color: @bg-alt;
+    border: 1px;
+    border-color: @border-col;
+    border-radius: 4px;
+    padding: 8px 12px;
+    spacing: 8px;
+    children: [prompt, entry];
+}
+
+prompt {
+    background-color: transparent;
+    text-color: @accent;
+}
+
+entry {
+    background-color: transparent;
+    text-color: @fg;
+    placeholder: "search...";
+    placeholder-color: @fg-dim;
+}
+
+listview {
+    background-color: transparent;
+    lines: 8;
+    columns: 1;
+    spacing: 2px;
+    margin: 8px 0px 0px 0px;
+    scrollbar: false;
+}
+
+element {
+    background-color: transparent;
+    padding: 6px 10px;
+    border-radius: 4px;
+    spacing: 10px;
+    orientation: horizontal;
+}
+
+element selected {
+    background-color: @bg-alt;
+    text-color: @accent;
+}
+
+element-icon {
+    size: 18px;
+    background-color: transparent;
+}
+
+element-text {
+    background-color: transparent;
+    text-color: inherit;
+    vertical-align: 0.5;
+}
+
+message {
+    background-color: @bg-alt;
+    border: 1px;
+    border-color: @border-col;
+    border-radius: 4px;
+    padding: 6px 10px;
+}
+
+textbox {
+    text-color: @fg-dim;
+}

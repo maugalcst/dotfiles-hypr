@@ -64,3 +64,7 @@ with open(os.path.expanduser("~/.config/hypr/hyprlock/colors.conf"), "w") as f:
 print("[✓] hyprlock colors regenerados")
 PYEOF
 python3 ~/.config/hypr/scripts/gen-folders.py
+
+# Miniatura vertical para la tira de rofi
+WALL=$(cat ~/.cache/wal/wal)
+magick "${WALL}[0]" -resize 440x840^ -gravity center -crop 440x840+0+0 +repage -fill black -colorize 12% ~/.cache/wal/rofi-wall.png

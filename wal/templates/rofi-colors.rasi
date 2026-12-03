@@ -1,0 +1,19 @@
+* {{
+    bg:          rgba({background.rgb}, 0.92);
+    bg-alt:      rgba({color8.rgb}, 0.18);
+    fg:          rgba({foreground.rgb}, 0.90);
+    fg-dim:      rgba({color8.rgb}, 0.85);
+    accent:      rgba({color6.rgb}, 0.95);
+    accent-dim:  rgba({color4.rgb}, 0.75);
+    urgent:      rgba({color1.rgb}, 0.90);
+    border-col:  rgba({foreground.rgb}, 0.15);
+}}
+
+element-text {{
+    highlight: bold {color6};
+}}
+
+* {{
+    bg-glass: rgba({background.rgb}, 0.70);
+    fg-mid:   rgba({foreground.rgb}, 0.45);
+}}

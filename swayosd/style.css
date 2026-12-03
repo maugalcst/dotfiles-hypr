@@ -1,0 +1,33 @@
+window#osd {
+    border-radius: 0;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    background: rgba(10, 10, 10, 0.92);
+}
+
+#container {
+    margin: 14px 20px;
+}
+
+image, label {
+    color: #d4cfc9;
+}
+
+progressbar,
+progressbar trough {
+    min-height: 3px;
+    border-radius: 0;
+}
+
+progressbar trough {
+    background: rgba(255, 255, 255, 0.08);
+}
+
+progressbar progress {
+    min-height: 3px;
+    border-radius: 0;
+    background: #d4cfc9;
+}
+
+progressbar:disabled progress {
+    background: #6a6560;
+}

@@ -1,0 +1,143 @@
+/* ─────────────────────────────────────────────
+   launcher.rasi — nous · colores de pywal
+   tira de wallpaper · prompt de terminal · modos
+   ───────────────────────────────────────────── */
+@import "/home/mau/.cache/wal/rofi-colors.rasi"
+
+* {
+    font:             "Geist 11";
+    background-color: transparent;
+    text-color:       @fg;
+}
+
+window {
+    location:         center;
+    width:            720px;
+    border:           1px;
+    border-color:     @border-col;
+    border-radius:    0px;
+    background-color: @bg-glass;
+}
+
+mainbox {
+    orientation: horizontal;
+    spacing:     0px;
+    children:    [ "imagebox", "contentbox" ];
+}
+
+/* ── tira del wallpaper ───────────────────── */
+imagebox {
+    expand:           false;
+    width:            220px;
+    padding:          16px;
+    orientation:      vertical;
+    background-image: url("/home/mau/.cache/wal/rofi-wall.png", height);
+    children:         [ "spacer" ];
+}
+spacer { expand: true; }
+textbox-tag {
+    expand:     false;
+    str:        "ΝΟΥΣ";
+    font:       "JetBrainsMono Nerd Font 9";
+    text-color: rgba(235, 230, 222, 0.85);
+}
+
+/* ── contenido ───────────────────────────── */
+contentbox {
+    orientation: vertical;
+    padding:     22px 24px 18px 24px;
+    spacing:     14px;
+    children:    [ "header", "inputbar", "message", "listview", "mode-switcher" ];
+}
+
+header {
+    expand:      false;
+    orientation: horizontal;
+    children:    [ "textbox-label", "textbox-omega" ];
+}
+textbox-label {
+    str:        "NOUS // LAUNCH";
+    font:       "JetBrainsMono Nerd Font 9";
+    text-color: @fg-dim;
+}
+textbox-omega {
+    expand:     false;
+    str:        "Ω";
+    font:       "JetBrainsMono Nerd Font 9";
+    text-color: @fg-dim;
+}
+
+/* ── prompt de terminal ──────────────────── */
+inputbar {
+    spacing:      10px;
+    padding:      0px 0px 10px 0px;
+    border:       0px 0px 1px 0px;
+    border-color: @border-col;
+    children:     [ "textbox-prompt", "entry" ];
+}
+textbox-prompt {
+    expand:     false;
+    str:        "[mau@nous]$";
+    font:       "JetBrainsMono Nerd Font 11";
+    text-color: @accent;
+}
+entry {
+    font:         "JetBrainsMono Nerd Font 11";
+    placeholder:  "";
+    cursor-color: @fg;
+    cursor-width: 7px;
+}
+
+/* ── lista con barra lateral ─────────────── */
+listview {
+    lines:        8;
+    columns:      1;
+    fixed-height: true;
+    scrollbar:    false;
+    cycle:        true;
+    spacing:      2px;
+}
+element {
+    padding:    6px 10px;
+    spacing:    12px;
+    text-color: @fg-mid;
+    children:   [ "element-icon", "element-text" ];
+}
+element selected.normal,
+element selected.active {
+    text-color: @fg;
+}
+element-icon {
+    size:             20px;
+    background-color: transparent;
+}
+element normal.active   { text-color: @accent; }
+element normal.urgent,
+element selected.urgent { text-color: @urgent; }
+element-text {
+    background-color: inherit;
+    text-color:       inherit;
+    vertical-align:   0.5;
+}
+
+/* ── pestañas de modos ───────────────────── */
+mode-switcher {
+    expand:  false;
+    spacing: 18px;
+}
+button {
+    expand:       false;
+    padding:      0px 0px 3px 0px;
+    border:       0px 0px 1px 0px;
+    border-color: transparent;
+    font:         "JetBrainsMono Nerd Font 9";
+    text-color:   @fg-dim;
+    cursor:       pointer;
+}
+button selected {
+    text-color:   @fg;
+    border-color: @accent;
+}
+
+message { padding: 0px; }
+textbox { text-color: @fg-dim; }

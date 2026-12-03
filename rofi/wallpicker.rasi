@@ -1,0 +1,52 @@
+/* wallpicker.rasi — galería flotante abajo
+   (el tamaño de los mosaicos lo calcula wallpicker.sh) */
+@import "/home/mau/.config/rofi/theme.rasi"
+
+window {
+    location:         south;
+    anchor:           south;
+    width:            94%;
+    y-offset:         0px;
+    padding:          0px 0px 24px 0px;
+    border:           0px;
+    background-color: transparent;
+}
+mainbox {
+    padding:          18px 22px 22px 22px;
+    spacing:          16px;
+    border:           1px;
+    border-color:     @border-col;
+    background-color: @bg-glass;
+    children:         [ "header", "listview" ];
+}
+
+/* encabezado: NOUS // WALL · 18   › búsqueda   Ω */
+header {
+    spacing:  12px;
+    children: [ "prompt", "textbox-prompt", "entry", "textbox-omega" ];
+}
+prompt         { expand: false; }
+textbox-prompt { font: "JetBrainsMono Nerd Font 9"; }
+entry {
+    expand:               true;
+    font:                 "JetBrainsMono Nerd Font 9";
+    cursor-width:         5px;
+    hide-cursor-on-empty: true;
+}
+
+/* una fila de mosaicos con marco passe-partout */
+listview {
+    lines:         1;
+    fixed-columns: true;
+    flow:          horizontal;
+    spacing:       16px;
+}
+element {
+    padding:      4px;
+    border:       1px;
+    border-color: transparent;
+    children:     [ "element-icon" ];
+}
+element normal.active   { border-color: @border-col; }
+element selected.normal,
+element selected.active { border-color: @accent; }

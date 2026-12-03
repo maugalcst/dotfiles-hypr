@@ -43,3 +43,11 @@ hl.window_rule({
     suppress_event = "maximize",
 })
 
+
+-- Blur detrás de rofi (es una capa, no una ventana)
+hl.layer_rule({
+    match        = { namespace = "rofi" },
+    blur         = true,
+    dim_around   = true,
+    ignore_alpha = 0.3,
+})

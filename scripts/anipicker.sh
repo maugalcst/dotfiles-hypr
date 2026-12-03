@@ -4,7 +4,7 @@ CONF="$ANIDIR/.selected"
 
 PICK=$(find "$ANIDIR" -type f \( -iname "*.mp4" -o -iname "*.gif" \) ! -name ".*" | sort | while read -r f; do
     echo "$(basename "$f")"
-done | rofi -dmenu -i -p "  Anifetch")
+done | rofi -dmenu -i -p "NOUS // ANIFETCH")
 
 [[ -z "$PICK" ]] && exit 0
 

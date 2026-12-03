@@ -1,0 +1,14 @@
+/* monitor.rasi — paleta de monitores, mínima */
+@import "/home/mau/.config/rofi/theme.rasi"
+
+window   { width: 340px; }
+mainbox  { children: [ "header", "listview" ]; }
+listview { lines: 5; spacing: 2px; }
+element {
+    padding:  7px 10px;
+    children: [ "element-text" ];
+}
+element selected.active { text-color: @accent; }
+element-text {
+    font: "JetBrainsMono Nerd Font 10";
+}

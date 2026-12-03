@@ -68,3 +68,6 @@ python3 ~/.config/hypr/scripts/gen-folders.py
 # Miniatura vertical para la tira de rofi
 WALL=$(cat ~/.cache/wal/wal)
 magick "${WALL}[0]" -resize 440x840^ -gravity center -crop 440x840+0+0 +repage -fill black -colorize 12% ~/.cache/wal/rofi-wall.png
+
+# Vidrio de Nemo: se pega después de regenerar gtk.css
+cat ~/.config/hypr/gtk/nemo-glass.css >> ~/.config/gtk-3.0/gtk.css

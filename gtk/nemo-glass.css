@@ -1,0 +1,36 @@
+
+/* ── Nemo: vidrio (Hyprland difumina lo que se ve detrás) ── */
+.nemo-window,
+.nemo-window.background {
+    background-color: alpha(@window_bg_color, 0.88);
+}
+
+/* todo lo de adentro, transparente: una sola capa de vidrio */
+.nemo-window scrolledwindow,
+.nemo-window viewport,
+.nemo-window notebook,
+.nemo-window notebook > header,
+.nemo-window notebook > stack,
+.nemo-window toolbar,
+.nemo-window .primary-toolbar,
+.nemo-window .view:not(:selected),
+.nemo-window treeview.view:not(:selected) {
+    background-color: transparent;
+}
+
+/* sidebar: tinte extra sutil para separarlo */
+.nemo-window .sidebar {
+    background-color: alpha(black, 0.12);
+}
+
+
+/* separador: mismo tinte que el sidebar + línea de 1px en su borde derecho
+   (Nemo fuerza el separador "ancho" desde código; el CSS no puede angostarlo) */
+.nemo-window paned > separator,
+.nemo-window paned > separator.wide {
+    background-color:    alpha(black, 0.12);
+    background-image:    image(@borders);
+    background-size:     1px 100%;
+    background-position: right;
+    background-repeat:   no-repeat;
+}

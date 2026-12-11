@@ -166,3 +166,16 @@ window#waybar.empty .modules-center {
 window#waybar.empty #mpris {
     border-left: none;
 }
+
+/* ── Bluetooth ── */
+#bluetooth {
+    padding: 0 10px;
+    color: rgba(200, 190, 180, 0.90);
+}
+#bluetooth.off,
+#bluetooth.disabled {
+    color: rgba(140, 132, 124, 0.60);
+}
+#bluetooth.connected {
+    color: rgba(122, 154, 176, 0.90);
+}

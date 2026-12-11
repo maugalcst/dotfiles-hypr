@@ -12,6 +12,7 @@ local apps = {
     "/usr/bin/gnome-keyring-daemon --start --components=secrets",
     "hypridle",
     "hyprsunset",
+    "/home/mau/.config/hypr/scripts/monitor-events.sh",
     "~/.config/hypr/scripts/battery-notify.sh",
 }
 

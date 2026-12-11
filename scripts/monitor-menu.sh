@@ -39,6 +39,10 @@ mon() { hyprctl eval "hl.monitor({ output = \"$1\", $2 })" >/dev/null; }
 
 case "$choice" in
     0) hyprctl reload >/dev/null
+       xrandr --output HDMI-A-1 --primary 2>/dev/null
+       xrandr --output HDMI-A-1 --primary 2>/dev/null
+       xrandr --output HDMI-A-1 --primary 2>/dev/null
+       xrandr --output HDMI-A-1 --primary 2>/dev/null
        notify-send "Monitores" "Extendido" ;;
     1) mon "$LAP" "$LAPTOP"
        mon "$EXT" 'mode = "preferred", position = "auto", scale = 1, mirror = "eDP-1"'

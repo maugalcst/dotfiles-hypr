@@ -6,7 +6,7 @@
 
     "modules-left": ["hyprland/workspaces", "clock"],
     "modules-center": ["hyprland/window", "mpris"],
-    "modules-right": ["group/hardware", "pulseaudio", "backlight", "battery", "network", "custom/dnd", "tray", "custom/power"],
+    "modules-right": ["group/hardware", "bluetooth", "pulseaudio", "backlight", "battery", "network", "custom/dnd", "tray", "custom/power"],
 
     "hyprland/workspaces": {
         "format": "{icon}",
@@ -76,6 +76,18 @@
         "format-critical": "󰸁 {temperatureC}°C"
     },
 
+    "bluetooth": {
+        "format": "󰂯",
+        "format-off": "󰂲",
+        "format-disabled": "󰂲",
+        "format-connected": "󰂱 {device_alias}",
+        "tooltip-format": "Bluetooth encendido · sin conexión",
+        "tooltip-format-off": "Bluetooth apagado",
+        "tooltip-format-connected": "{device_enumerate}",
+        "tooltip-format-enumerate-connected": "{device_alias}",
+        "on-click": "~/.config/hypr/scripts/bt-menu.sh",
+        "on-click-right": "blueman-manager"
+    },
     "pulseaudio": {
         "format": "{icon} {volume}%",
         "format-muted": "󰝟 muted",

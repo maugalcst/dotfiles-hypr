@@ -88,3 +88,5 @@ bind(M .. "Space",     exec("cliphist list | rofi -dmenu | cliphist decode | wl-
 bind(M .. "SHIFT + F", hl.dsp.window.fullscreen({ mode = "maximized", action = "toggle" }))
 bind(M .. "W",         exec("~/.config/hypr/scripts/wallpicker.sh"))
 bind(M .. "SHIFT + W", exec("~/.config/hypr/scripts/anipicker.sh"))
+bind(M .. "N",            exec("~/.config/hypr/scripts/notif-history.sh"))
+bind(M .. "B",            exec("~/.config/hypr/scripts/bt-menu.sh"))

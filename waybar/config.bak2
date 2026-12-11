@@ -1,0 +1,125 @@
+{
+    "layer": "top",
+    "position": "top",
+    "height": 32,
+    "spacing": 4,
+
+    "modules-left": ["hyprland/workspaces", "clock"],
+    "modules-center": ["hyprland/window", "mpris"],
+    "modules-right": ["group/hardware", "pulseaudio", "backlight", "battery", "network", "custom/dnd", "tray", "custom/power"],
+
+    "hyprland/workspaces": {
+        "format": "{icon}",
+        "format-icons": {
+            "1": "HERMES",
+            "2": "ATLAS",
+            "3": "NYX",
+            "4": "AION",
+            "5": "NOUS"
+        },
+        "persistent-workspaces": {
+            "HDMI-A-1": [1, 2, 3, 4],
+            "eDP-1": [5]
+        }
+    },
+
+    "clock": {
+        "format": "{:%H:%M}",
+        "format-alt": "{:%A, %d %B %Y}",
+        "tooltip-format": "<big>{:%Y %B}</big>\n<tt><small>{calendar}</small></tt>",
+        "interval": 60
+    },
+
+    "hyprland/window": {
+        "format": "{title}",
+        "max-length": 55,
+        "separate-outputs": true
+    },
+
+    "mpris": {
+        "format": "{status_icon}  {dynamic}",
+        "dynamic-len": 40,
+        "dynamic-order": ["title", "artist"],
+        "status-icons": { "playing": "󰏤", "paused": "󰐊" },
+        "tooltip-format": "{player} · {title} — {artist}"
+    },
+
+    "group/hardware": {
+        "orientation": "inherit",
+        "drawer": {
+            "transition-duration": 300,
+            "children-class": "drawer-child",
+            "transition-left-to-right": false
+        },
+        "modules": ["custom/sys", "cpu", "memory", "temperature"]
+    },
+
+    "custom/sys": {
+        "format": "󰍹",
+        "tooltip-format": "sistema"
+    },
+
+    "cpu": {
+        "format": "󰻠 {usage}%",
+        "states": { "critical": 85 }
+    },
+
+    "memory": {
+        "format": "󰍛 {percentage}%",
+        "tooltip-format": "{used:0.1f}G / {total:0.1f}G",
+        "states": { "critical": 90 }
+    },
+
+    "temperature": {
+        "format": "󰔏 {temperatureC}°C",
+        "critical-threshold": 80,
+        "format-critical": "󰸁 {temperatureC}°C"
+    },
+
+    "pulseaudio": {
+        "format": "{icon} {volume}%",
+        "format-muted": "󰝟 muted",
+        "format-icons": { "default": ["󰕿", "󰖀", "󰕾"] },
+        "on-click": "pavucontrol",
+        "on-click-right": "swayosd-client --output-volume mute-toggle"
+    },
+
+    "backlight": {
+        "format": "󰃞 {percent}%",
+        "on-scroll-up": "brightnessctl set +5%",
+        "on-scroll-down": "brightnessctl set 5%-"
+    },
+
+    "battery": {
+        "states": { "warning": 30, "critical": 15 },
+        "format": "{icon} {capacity}%",
+        "format-charging": "󰂄 {capacity}%",
+        "format-plugged": "󰚥 {capacity}%",
+        "format-icons": ["󰁺", "󰁻", "󰁼", "󰁽", "󰁾", "󰁿", "󰂀", "󰂁", "󰂂", "󰁹"],
+        "tooltip-format": "{timeTo}"
+    },
+
+    "network": {
+        "format-wifi": "󰤨 {essid}",
+        "format-disconnected": "󰤭 offline",
+        "tooltip-format": "{ifname} via {gwaddr}\nIP: {ipaddr}\nSeñal: {signalStrength}%",
+        "on-click": "kitty -e nmtui"
+    },
+
+    "custom/dnd": {
+        "exec": "~/.config/waybar/scripts/dnd.sh",
+        "return-type": "json",
+        "interval": 2,
+        "on-click": "dunstctl set-paused toggle"
+    },
+
+    "tray": {
+        "spacing": 8
+    },
+
+    "custom/power": {
+        "format": "⏻",
+        "tooltip-format": "salir",
+        "on-click": "wlogout --protocol layer-shell"
+    }
+}
